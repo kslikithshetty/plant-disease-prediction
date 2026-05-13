@@ -1,0 +1,157 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<style>
+    .result-header {
+        background: linear-gradient(135deg, #2d6a4f, #1b4332);
+        color: white;
+        padding: 40px 0;
+        margin-bottom: 40px;
+        border-radius: 0 0 30px 30px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .info-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        margin-bottom: 30px;
+        height: 100%;
+        overflow: hidden;
+    }
+    .info-card .card-header {
+        background: #f8fdf8;
+        border-bottom: 2px solid #e9f5e9;
+        font-weight: 700;
+        color: #1b4332;
+        padding: 15px 20px;
+        font-size: 1.2rem;
+    }
+    .info-card .card-body {
+        padding: 25px;
+    }
+    .uploaded-img {
+        width: 100%;
+        max-width: 300px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        margin-top: 10px;
+        border: 4px solid white;
+    }
+    .disease-img, .supp-img {
+        width: 100%;
+        max-height: 250px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-bottom: 15px;
+    }
+    .buy-btn {
+        background-color: #ff9800;
+        border-color: #ff9800;
+        color: white;
+        font-weight: bold;
+        border-radius: 30px;
+        padding: 10px 25px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .buy-btn:hover {
+        background-color: #e68a00;
+        border-color: #e68a00;
+        color: white;
+    }
+    .confidence-badge {
+        font-size: 1.2rem;
+        padding: 8px 20px;
+        border-radius: 30px;
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(5px);
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="result-header text-center">
+    <div class="container">
+        <h1 class="fw-bold mb-3">Analysis Result</h1>
+        <h2 class="display-6 fw-bold text-warning mb-3">{{ title }}</h2>
+        <div class="d-inline-block confidence-badge">
+            <i class="bi bi-bullseye me-2"></i> Confidence: {{ confidence }}%
+        </div>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row text-center mb-5">
+        <div class="col-12">
+            <p class="text-muted mb-2">Uploaded Image</p>
+            <img src="{{ user_image }}" alt="Uploaded Image" class="uploaded-img">
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Disease Info -->
+        <div class="col-lg-6 mb-4">
+            <div class="card info-card">
+                <div class="card-header">
+                    <i class="bi bi-info-circle-fill me-2 text-danger"></i> Disease Details
+                </div>
+                <div class="card-body">
+                    {% if image_url %}
+                    <img src="{{ image_url }}" alt="Disease Reference" class="disease-img">
+                    {% endif %}
+
+                    <h5 class="fw-bold mb-3" style="color: #1b4332;">Description</h5>
+                    <p class="text-muted">{{ desc }}</p>
+
+                    <h5 class="fw-bold mb-3 mt-4" style="color: #1b4332;">Prevention & Treatment Steps</h5>
+                    <div class="alert alert-success" role="alert">
+                        {{ prevent | safe }}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Supplement Info -->
+        <div class="col-lg-6 mb-4">
+            <div class="card info-card">
+                <div class="card-header">
+                    <i class="bi bi-capsule me-2 text-success"></i> Recommended Supplement
+                </div>
+                <div class="card-body text-center">
+                    <h4 class="fw-bold mb-4" style="color: #2d6a4f;">{{ sname }}</h4>
+
+                    {% if simage %}
+                    <img src="{{ simage }}" alt="Supplement" class="supp-img" style="max-width: 250px;">
+                    {% endif %}
+
+                    <div class="mt-4">
+                        {% if buy_link and buy_link != '#' %}
+                        <!-- FIXED: only show Buy Product if a real external link exists -->
+                        <p class="text-muted mb-4">Purchase this highly recommended treatment product directly from our marketplace partners.</p>
+                        <a href="{{ buy_link }}" target="_blank" rel="noopener noreferrer" class="d-block">
+                            <button type="button" class="btn buy-btn btn-lg w-100">
+                                <i class="bi bi-cart-fill me-2"></i> Buy Product
+                            </button>
+                        </a>
+                        {% else %}
+                        <!-- FIXED: fallback goes to Market page, not '#' -->
+                        <p class="text-muted mb-4">No direct link available. Browse our full marketplace to find the right treatment for your crop.</p>
+                        <a href="{{ url_for('market') }}" class="d-block">
+                            <button type="button" class="btn buy-btn btn-lg w-100">
+                                <i class="bi bi-shop me-2"></i> Browse Market
+                            </button>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('index') }}" class="btn btn-outline-success btn-lg rounded-pill px-5">
+            <i class="bi bi-arrow-repeat me-2"></i> Scan Another Plant
+        </a>
+    </div>
+</div>
+{% endblock %}

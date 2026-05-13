@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<style>
+    .page-header {
+        background: linear-gradient(rgba(27, 67, 50, 0.85), rgba(45, 106, 79, 0.85)), url('{{ url_for('static', filename='home_images/contact.jpg') }}') no-repeat center center;
+        background-size: cover;
+        color: white;
+        padding: 80px 0;
+        text-align: center;
+        margin-bottom: 50px;
+    }
+    .contact-card {
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        background: white;
+        padding: 40px;
+        height: 100%;
+    }
+    .dev-img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        margin-bottom: 20px;
+        border: 5px solid #e9f5e9;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .social-btn {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #f8fdf8;
+        color: #2d6a4f;
+        margin: 0 5px;
+        transition: all 0.3s ease;
+    }
+    .social-btn:hover {
+        background: #2d6a4f;
+        color: white;
+        transform: translateY(-3px);
+    }
+    .form-control {
+        border-radius: 10px;
+        padding: 12px 15px;
+        border: 1px solid #d8f3dc;
+    }
+    .form-control:focus {
+        border-color: #52b788;
+        box-shadow: 0 0 0 0.25rem rgba(82, 183, 136, 0.25);
+    }
+    .send-btn {
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="page-header">
+    <div class="container">
+        <h1 class="fw-bold animate__animated animate__fadeInDown">Get In Touch</h1>
+        <p class="fs-5 opacity-75 animate__animated animate__fadeInUp">We would love to hear from you. Reach out to our team for any inquiries or support.</p>
+    </div>
+</div>
+
+<div class="container pb-5">
+    <div class="row">
+        <!-- Team Members -->
+        <div class="col-lg-5 mb-4">
+            <h3 class="fw-bold mb-4" style="color: #1b4332;">Meet The Team</h3>
+            <div class="card contact-card text-center mb-4">
+                <img src="{{ url_for('static', filename='home_images/dev1.jpg') }}" alt="Developer" class="dev-img mx-auto">
+                <h4 class="fw-bold mb-1" style="color: #2d6a4f;">John Doe</h4>
+                <p class="text-muted mb-3">Lead AI Engineer & Developer</p>
+                <div>
+                    <a href="#" class="social-btn"><i class="bi bi-github"></i></a>
+                    <a href="#" class="social-btn"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="social-btn"><i class="bi bi-envelope-fill"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-lg-7 mb-4">
+            <h3 class="fw-bold mb-4" style="color: #1b4332;">Send Us A Message</h3>
+            <div class="card contact-card">
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Message Sent Successfully!');">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">First Name</label>
+                            <input type="text" class="form-control" required placeholder="John">
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Last Name</label>
+                            <input type="text" class="form-control" required placeholder="Doe">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email Address</label>
+                        <input type="email" class="form-control" required placeholder="name@example.com">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Your Message</label>
+                        <textarea class="form-control" rows="5" required placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success send-btn w-100">
+                        <i class="bi bi-send-fill me-2"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
